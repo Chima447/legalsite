@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('partials/head') %>
+    <style>
+      .hero .down {
+        transform: translateX(-50%);
+        left: 50%;
+        bottom: 10vh;
+        position: absolute;
+      }
+
+      .hero .down:hover {
+        border-radius: 3px;
+      }
+    </style>
+</head>
+
+<body>
+  <%- include('partials/navbar') %>
+
+    <section id="hero" class="hero is-fullheight is-relative no-repeat cen-cov is-cliped">
+      <div class="hero-body z-30 ">
+        <div class="container has-text-centered">
+          <div style="top:-6vh ;" class="is-relative is-fam-sofia ">
+            <h1 class="title has-text-white text-shadow">
+              Private Defenders
+            </h1>
+            <h2 class="subtitle is-italics is-size-4 is-size-6-mobile has-text-white">
+              . . . the right lawyers, makes the difference
+            </h2>
+            <a href="/contact" target="_blank" rel="noopener noreferrer" class="button theme-brown is-white is-medium is-rounded">Get Appointment</a>
+          </div>
+        </div>
+      </div>
+      <div class="social is-flex is-flex-direction-column z-30 is-justify-content-space-between">
+        <div class="icon is-large is-round"><i class="fa-brands fa-linkedin-in"></i></div>
+        <div class="icon is-large is-round"> <i class="fa-brands fa-youtube"></i></div>
+        <div class="icon is-large is-round"><i class="fa-brands fa-twitter"></i></div>
+      </div>
+      <button onclick="document.documentElement.scrollTop = window.innerHeight" class="icon is-large down is-clickable has-border theme-brown z-30 is-round has-background-white"><i class="fas fa-chevron-down"></i></button>
+
+      <div style="background-image: url(img/pattern.png) ;" class="overlay z-20"></div>
+      <div
+        style=" background-image: linear-gradient(transparent,rgba(247, 176, 54, 0.6),transparent), url(img/hammer.jpg);"
+        class="overlay is-10 no-repeat bg-fixed cen-cov"></div>
+    </section>
+
+    <main>
+
+      <section id="about" class="section is-relative">
+        <div class="myContainer">
+          <div class="columns">
+            <div class="column">
+              <div class="blind is-round p-3 is-flex is-flex-direction-row is-justify-content-center is-align-items-center">
+                <img class="is-round" src="img/blind.jpg" alt="blind">
+              </div>
+            </div>
+            <div class="column">
+              <div>
+                <header class="is-relative">
+                  <h1 class="title title-line is-size-1-desktop has-text-centered is-fam-sofia">
+                    The Firm
+                  </h1>
+                </header>
+                <p class="has-text-justified mt-4">
+                  We help people effectively defend themselves against perpetrators and get justice successfully.
+                  Our attorneys are well versed in all areas of litigation
+                  From compelling legal and filing practices to effective jury trials,
+                  we handle all cases and give the foremost effective representation accessible.
+                </p>
+                <br>
+                <p>
+                  The firm comprises a team of consummate lawyers as :
+                </p>
+                <p>
+                <ul role="list" class="theme-list">
+                  <li role="listitem">Barristers and solicitors of the Supreme Court of Nigeria</li>
+                  <li role="listitem">Human rights activists</li>
+                  <li role="listitem">Public interest attorneys</li>
+                  <li role="listitem">Property consultants</li>
+                </ul>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="practice" class="section">
+        <div class="myContainer">
+          <header class="is-relative">
+            <h1 class="title is-size-1-desktop title-line has-text-centered">
+              Our Practice Areas
+            </h1>
+          </header>
+
+          <div class="columns mt-6 is-mobile is-multiline">
+            <% card1.forEach((card)=> { %>
+              <div class="column">
+                <div class="practice-card">
+                  <div class="card-icon is-flex is-flex-direction-row is-justify-content-center is-align-items-center">
+                    <i class="<%= card.icon%>"></i>
+                  </div>
+                  <div class="card-content has-text-centered">
+                    <h1 class="title is-size-4-mobile is-uppercase has-text-centered">
+                      <%= card.title%>
+                    </h1>
+                    <p>
+                      <%= card.body%>
+                    </p>
+                    <a class="button is-medium is-theme-bg mt-5">
+                      learn more
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+          </div>
+
+          <div class="columns mt-6 is-mobile is-multiline">
+            <% card2.forEach((card)=> { %>
+              <div class="column">
+                <div class="practice-card">
+                  <div class="card-icon is-flex is-flex-direction-row is-justify-content-center is-align-items-center">
+                    <i class="<%= card.icon%>"></i>
+                  </div>
+                  <div class="card-content has-text-centered">
+                    <h1 class="title is-size-4-mobile is-uppercase has-text-centered">
+                      <%= card.title%>
+                    </h1>
+                    <p>
+                      <%= card.body%>
+                    </p>
+                    <a class="button is-medium is-theme-bg mt-5">
+                      learn more
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+          </div>
+        </div>
+      </section>
+
+      <section class="section my-6">
+        <div class="myContainer">
+          <header class="is-relative">
+            <h1 class="title is-size-1-desktop title-line has-text-centered">
+              Our Accomplishments
+            </h1>
+          </header>
+          <div class="columns mt-6">
+
+            <div class="column">
+              <figure class="image has-border is-thick is-5by4">
+                <img src="img/consult.webp" alt="a barrister">
+              </figure>
+            </div>
+            <div class="column">
+
+              <h1 class="is-size-3 is-size-4-mobile theme-brown">
+                What We Have Achieved
+              </h1>
+              <p class="pt-3">
+                We have represented and got judgement for persons and groups
+                at various courts and administrative bodies in Nigeria.
+              </p>
+              <p class="mt-3">
+                We successfully represented groups before the following bodies:
+              <ul role="list" class="theme-list mt-5">
+                <li role="listitem">The House of Representatives Committee on Public Petitions</li>
+                <li role="listitem">Special Investigations Bureau of the Nigerian Army (SIB)</li>
+                <li role="listitem">Senate Committee on Special Duties </li>
+                <li role="listitem">House of Representatives Committee on Internally Displaced Persons(IDP), Refugees
+                  and North East Zone</li>
+              </ul>
+              </p>
+              <p class="mt-5">
+                ...to mention a few
+              </p>
+
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section p-0">
+        <div class="myContainer p-5 mb-6">
+          <header class="is-relative">
+            <h1 class="title is-size-1-desktop title-line has-text-centered">
+              Our key differentiators
+            </h1>
+          </header>
+        </div>
+        <div class="columns is-gapless mt-6">
+         <% feature.forEach((f)=> {%>
+          <div class="column">
+            <div class="featured-item has-text-centered">
+              <div class="icon">
+                <i class="<%=f.icon%>"></i>
+              </div>
+              <div class="has-text-weight-bold has-text-grey my-3 is-size-3 is-size-4-mobile is-italic">
+                <%=f.title%>
+              </div>
+              <div class="is-italic has-text-weight-bold has-text-grey">
+                <%=f.subtitle%>
+              </div>
+            </div>
+          </div>
+          <%  })  %>
+        </div>
+      </section>
+
+      <section class="section is-relative">
+        <div class="myContainer is-relative z-30">
+          <header class="is-relative moveUp mt-4">
+            <h1 class="title is-size-1-desktop is-size-4-mobile title-line has-text-centered">
+              The Principal partner
+            </h1>
+          </header>
+          <div class="columns my-6  has-bg-blur">
+            <div class="column">
+              <h2 class="is-size-3 is-size-5-mobile my-2 is-cambria has-text-white">
+                <span class="icon is-large has-border is-thin p-3 is-round "><i class="fa-solid fa-user"></i></span>
+                &nbsp; Mr. Elias Offor, LL.M (Turin)
+              </h2>
+              <p class="has-text-justified has-text-white">
+                Mr. Elias offor is a legal officer currently based in Abuja(Federal Capital Territory), Nigeria ....
+                lorem ipsum dolor sit
+                amet consectetur adipisicing elit. Maxime
+                velit quis voluptas quidem. Maiores consectetur, odit, accusamus
+                harum quasi adipisci soluta praesentium rem maxime dolorum nisi animi,
+                repellendus expedita laboriosam.
+              </p>
+              <p class="mt-3 has-text-white">
+                Apart from his <strong class="has-text-white">Master of Law Degree at the University of Turin,
+                  Italy</strong>,
+                Mr. Elias Offor was a fellow at the following institutions:
+              </p>
+            </div>
+            <div class="column">
+              <ul class="theme-list mt-5 has-text-white">
+                <li>International Institute of Humanitarian Law, Sanremo Italy</li>
+                <li>Administrative Staff College of Nigeria (ASCON) Lagos Nigeria</li>
+                <li>United Nations Interregional Crime and Justice Research Institute (UNICRI) Turin Italy</li>
+              </ul>
+              <p class="mt-3 has-text-white">
+                As a university don, Mr. Offor has published some scholarly articles and Op eds.
+                He is a member of the Nigerian Bar Association (NBA).
+              </p>
+
+            </div>
+          </div>
+        </div>
+        <div style="background-image: url(img/pattern.png) ;" class="overlay z-20"></div>
+        <div style="background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url(./img/principal.jpg);"
+          class="overlay z-10 cen-cov no-repeat"></div>
+      </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+      <%- include('partials/scripts') %>
+</body>
+
+</html>

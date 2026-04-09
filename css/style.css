@@ -1,0 +1,353 @@
+body,
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  --theme-brown: #aa9166;
+  --theme-black: linear-gradient(
+    180deg,
+    rgba(117, 135, 153, 0.5) 0%,
+    rgba(117, 135, 153, 0) 100%
+  );
+  --theme-black-light: #121518;
+}
+.go-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: -5rem;
+}
+
+.go-to-top.is-active {
+  bottom: 1.5rem;
+}
+
+.hero {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url(../img/hammer.jpg);
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+::selection,
+.is-theme-bg,
+.navbar-end a:hover,
+.social div:hover,
+.logo.last {
+  background-color: var(--theme-brown);
+}
+
+.navbar a,
+.navbar a:hover,
+.social-fixed div:hover,
+.social div i,
+.myfooter ul a,
+.myfooter,
+.practice-card a,
+.button.is-theme-bg,
+.logo.last {
+  color: #fff;
+}
+
+.navbar-menu {
+  background-color: transparent !important;
+}
+
+.logo,
+.section .title:first-child,
+.theme-brown,
+.practice-card .card-icon i,
+.featured-item i,
+.theme-list li::before,
+form .label {
+  color: var(--theme-brown);
+}
+
+.is-round {
+  border-radius: 50%;
+}
+
+.logo {
+  background-color: #fff;
+  clip-path: circle();
+  font-weight: bolder;
+}
+
+.button.is-transparent {
+  background: transparent;
+}
+
+.social:not(.last),
+.hero-body .title:before,
+.title-line::before,
+.title-line::after,
+.hero-body .title:after,
+.overlay {
+  position: absolute;
+}
+
+.social:not(.last) {
+  min-height: 12rem;
+  right: 3.5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+}
+
+.social div {
+  border: 1px solid #fff;
+}
+
+.featured-item .icon i,
+.practice-card .card-icon i,
+.social div,
+.myfooter ul a,
+.go-to-top {
+  transition: 300ms;
+}
+
+.icon.is-large i {
+  font-size: 25px;
+}
+
+.social div:hover {
+  transform: scale(1.2);
+}
+
+.is-fam-sofia {
+  font-family: "Sofia", cursive;
+}
+
+.is-cambria {
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+.text-shadow {
+  text-shadow: 3px 5px 2px var(--theme-brown);
+}
+
+.hero-body .title {
+  font-size: 5vw;
+}
+
+/* .hero.is-fullheight {
+    min-height: 100vh;
+} */
+
+.hero-body .title:before,
+.hero-body .title:after {
+  width: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.hero-body .title:before {
+  border-top: 5px solid #fff;
+  top: -1.5rem;
+}
+
+.hero-body .title:after {
+  border-bottom: 5px solid #fff;
+  bottom: -1.5rem;
+}
+
+.overlay {
+  z-index: 20;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 100%;
+  background-repeat: repeat;
+}
+.card {
+  box-shadow: 0 10px 40px 0 rgb(31 116 61 / 5%);
+}
+.blind {
+  box-shadow: 0 10px 40px 0 rgb(31 116 61 / 5%);
+  border-bottom: 7px solid var(--theme-brown);
+}
+
+.blind img {
+  width: 400px;
+  height: 400px;
+}
+
+.has-border {
+  border-style: outset;
+  border-color: var(--theme-brown);
+}
+
+.has-border.is-thick {
+  border-width: 10px;
+}
+.has-border.is-thin {
+  border-width: 1px;
+}
+.section .title:first-child {
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+.title-line::after {
+  bottom: 21%;
+}
+
+.title-line::before {
+  top: 22%;
+}
+
+.title-line::before,
+.title-line::after {
+  left: 50%;
+  transform: translateX(-50%);
+  height: 11px;
+  content: "";
+  width: 90%;
+  z-index: -1;
+}
+
+.theme-list li {
+  font-weight: 500;
+}
+
+.theme-list li::before {
+  content: " ↠";
+  font-size: 30px;
+  margin-right: 15px;
+}
+
+.practice-card {
+  background: var(--theme-black);
+  outline: 1px solid var(--theme-brown);
+  cursor: pointer;
+}
+
+.practice-card .card-icon,
+.featured-item {
+  padding: 2rem;
+}
+
+.practice-card .card-icon {
+  font-size: 7vw;
+  background-image: url(../img/pattern.png);
+}
+
+.practice-card:hover .card-icon i,
+.featured-item:hover i {
+  transform: translateY(20px) !important;
+}
+
+.practice-card a {
+  font-weight: 600;
+}
+
+/* map */
+.mapouter,
+.gmap_canvas,
+.mapouter iframe {
+  height: 100%;
+  width: 100%;
+  min-height: 450px !important;
+}
+
+.mapouter {
+  position: relative;
+  color: var(--theme-brown);
+}
+
+.gmap_canvas {
+  overflow: hidden;
+  background: none !important;
+}
+
+/* ***********  *************** */
+.featured-item,
+.myfooter {
+  background-color: var(--theme-black-light);
+}
+
+.featured-item {
+  border-left: 1.5px solid grey;
+  border-bottom: 1.5px solid grey;
+  padding-top: 3rem;
+  cursor: pointer;
+}
+
+.featured-item i {
+  font-size: 6vw;
+}
+/******************** form css ********************/
+
+.myfooter .column {
+  padding: 4vw;
+  padding-bottom: 5rem;
+}
+
+.myfooter li:hover a {
+  letter-spacing: 5px;
+}
+
+form .input,
+form .textarea {
+  border-radius: 0px;
+  border: 3px solid var(--theme-brown) !important;
+}
+
+.help,
+.notification {
+  display: none;
+}
+
+.help.is-active,
+.notification.is-active {
+  display: block;
+}
+
+.notification.is-danger.is-light {
+  border-left: 6px solid #f14668;
+}
+.notification.is-success.is-light {
+  border-left: 6px solid #48c78e;
+}
+@media screen and (min-width: 1216px) {
+  .moveLeft {
+    margin-left: -23%;
+  }
+
+  .mPr-6 {
+    padding-right: 9rem;
+  }
+
+  .moveUp {
+    margin-top: -50px;
+  }
+  .blind {
+    top: -300px;
+    position: absolute;
+    left: -5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .myfooter {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 60%);
+  }
+  .title-line::before,
+  .title-line::after {
+    border-bottom: 1px solid var(--theme-brown);
+    border-top: 1px solid var(--theme-brown);
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .hero-body .title {
+    font-size: 50px;
+  }
+  .featured-item i,
+  .practice-card .card-icon {
+    font-size: 60px;
+  }
+}

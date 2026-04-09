@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('partials/head')%>
+    <style>
+      .card .card-image img {
+        max-height: 12rem !important;
+      }
+
+      .modal .modal-card {
+        max-height: auto;
+        outline: 1px solid var(--theme-brown);
+      }
+      .modal-card-title{
+        width: 98%;
+      }
+      .modal .modal-card img {
+        width: 17rem;
+      }
+      
+      @media screen and (min-width:800px) {
+        .card {
+          width: 350px;
+        }
+
+        .modal-card {
+          width: 70%;
+        }
+      }
+    </style>
+</head>
+
+<body>
+  <%- include('partials/navbar') %>
+  <%- include('partials/banner') %>
+
+    <main>
+      <section class="section py-6 is-relative">
+        <div class="myContainer is-relative z-30">
+          <div class="columns is-centered is-mobile is-multiline">
+            <% blogs.forEach((c)=>{ %>
+              <div class="column">
+                <div class="card has-bg-blur p-0 has-text-white">
+                  <div class="card-header py-2">
+                    <div class="card-header-title is-size-5 is-cambria is-uppercase theme-brown">
+                      <%= c.title %>
+                    </div>
+                  </div>
+                  <div class="card-image">
+                    <figure class="image">
+                      <img src="<%= c.img_url%>" alt="Blog image" loading="lazy">
+                    </figure>
+                  </div>
+                  <div class="card-content">
+                    <div class="content">
+                      <div class="is-flex is-uppercase has-text-white is-justify-content-space-between menu-label">
+                        <span>2 mins read</span>
+                        <span datetime="2022-11-20"><i class="fa fa-flag"></i> nov 20 2022</span>
+                      </div>
+                    <% const txt = c.body.length>100 ? c.body.slice(0,100)+'...':c.body %>
+                          <%= txt%>
+                            <% if(c.body.length > 100){ %>
+                                <br> <br>
+                              <button onclick="showModal('<%= c.body%>','<%= c.title%>','<%= c.img_url%>')"
+                                 class="button is-theme-bg has-text-white is-rounded is-small">
+                                <i class="fa fa-arrow-right"></i>&nbsp;read more
+                              </button>
+
+                            <% }%>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <div class="card-footer-item p-1">
+                      <a>
+                        <span onclick="like(this)" class="icon is-large has-text-grey-light">
+                          <i class="<%= like %>"></i>&nbsp;<div class="count-num"><%= c.likes%></div>
+                        </span>
+                      </a>
+                    </div>
+                    <div class="card-footer-item p-1">
+                      <a><span onclick="like(this)" class="icon is-large has-text-grey-light"><i
+                            class="<%= love %>"></i>&nbsp;<div class="count-num ">15</div></span></a>
+                    </div>
+                    <div class="card-footer-item p-1">
+                      <a><span class="icon is-large has-text-grey-light"><i class="<%= views %>"></i></span></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+          </div>
+        </div>
+        <div style="background-image: url(img/pattern.png) ;" class="overlay z-20"></div>
+        <img src="img/consult.webp" class="overlay z-10" loading="eager" alt="lawyer and client">
+      </section>
+    </main>
+
+    <div id="modal" class="modal">
+      <div class="modal-background"></div>
+      <div id="mCard" class="modal-card cen-cov br">
+        <header class="modal-card-head has-text-weight-bold transparent">
+          <p id="mTitle" class="modal-card-title is-uppercase is-cambria theme-brown"></p>
+          <button onclick="deleteMsg('modal')" class="delete" aria-label="close"></button>
+        </header>
+        <section id="mContent" class="modal-card-body has-text-justified has-text-white transparent"></section>
+        <footer class="modal-card-foot transparent">
+          <button class="button is-success">Copy</button>
+          <button onclick="deleteMsg('modal')" class="button is-theme-bg">Cancel</button>
+        </footer>
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+      <%- include('partials/scripts') %>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.js"></script>
+  <script src="js/counter/jquery.rcounterup.js"></script>
+  <script src="js/counter/active.js"></script>
+
+        <script>
+          let modal = document.getElementById('modal');
+          const showModal = (x, y, z) => {
+            let mCard = document.getElementById('mCard'),
+              mContent =document.getElementById('mContent'),
+              mtitle = document.getElementById('mTitle');
+            mCard.style.backgroundImage = 'linear-gradient(rgba(0, 0, 0, 0.5) 50%,rgba(255, 255, 255, 0.65)),url(' + z + ')';
+            mtitle.innerText = y;
+            mContent.innerHTML = x;
+            modal.classList.add('is-active');
+          }
+
+          const like = (x) => {
+            let con = x.getElementsByTagName('div');
+            var i;
+            i = con[0].innerText;
+            if (x.classList.contains('has-text-grey-light')) {
+              x.classList.replace('has-text-grey-light', 'theme-brown');
+              i++;
+            }
+            else {
+              x.classList.replace('theme-brown', 'has-text-grey-light');
+              i--;
+            }
+            con[0].innerText = i;
+          }
+
+
+        </script>
+         <script>
+          $(function(){
+            $('.count-num').rCounter({
+              duration: 90
+            });
+          });
+          
+        </script>
+</body>
+
+</html>

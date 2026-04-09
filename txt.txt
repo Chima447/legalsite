@@ -1,0 +1,77 @@
+ServerResponse.writeHead(statusCode: number, statusMessage?: string | undefined, headers?: OutgoingHttpHeaders | OutgoingHttpHeader[] | undefined): this
+
+Sends a response header to the request. The status code is a 3-digit HTTP status code, like 404. The last argument, headers, are the response headers. Optionally one can give a human-readable statusMessage as the second argument.
+
+headers may be an Array where the keys and values are in the same list. It is not a list of tuples. So, the even-numbered offsets are key values, and the odd-numbered offsets are the associated values. The array is in the same format as request.rawHeaders.
+
+Returns a reference to the ServerResponse, so that calls can be chained.
+
+const body = 'hello world';
+response
+  .writeHead(200, {
+    'Content-Length': Buffer.byteLength(body),
+    'Content-Type': 'text/plain'
+  })
+  .end(body);
+This method must only be called once on a message and it must be called before response.end() is called.
+
+If response.write() or response.end() are called before calling this, the implicit/mutable headers will be calculated and call this function.
+
+When headers have been set with response.setHeader(), they will be merged with any headers passed to response.writeHead(), with the headers passed to response.writeHead() given precedence.
+
+If this method is called and response.setHeader() has not been called, it will directly write the supplied header values onto the network channel without caching internally, and the response.getHeader() on the header will not yield the expected result. If progressive population of headers is desired with potential future retrieval and modification, use response.setHeader() instead.
+
+// Returns content-type = text/plain
+const server = http.createServer((req, res) => {
+  res.setHeader('Content-Type', 'text/html');
+  res.setHeader('X-Foo', 'bar');
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('ok');
+});
+Content-Length is given in bytes, not characters. Use Buffer.byteLength() to determine the length of the body in bytes. Node.js does not check whether Content-Length and the length of the body which has been transmitted are equal or not.
+
+Attempting to set a header field name or value that contains invalid characters will result in a TypeError being thrown.
+
+@since — v0.1.30
+
+
+    <div id="modal" class="modal">
+        <div class="modal-background"></div>
+        <div class="modal-card cen-cov no-repeat br">
+          <header class="modal-card-head has-text-weight-bold transparent">
+            <p id="mTitle" class="modal-card-title is-uppercase is-cambria theme-brown"></p>
+            <button onclick="removeModal()" class="delete" aria-label="close"></button>
+          </header>
+          <section  id="mContent" class="modal-card-body transparent">
+            <div class="is-flex is-flex-direction-row is-justify-content-center">
+              <figure class="image">
+                <img id="mImage" height="100" width="100" class="br" alt="">
+              </figure>
+            </div> <br>
+          </section>
+          <footer class="modal-card-foot transparent">
+            <button class="button is-success">Copy</button>
+            <button onclick="removeModal()" class="button is-theme-bg">Cancel</button>
+          </footer>
+        </div>
+    </div>
+       <style>
+    .hero{
+      background-image:url(img/pattern.png);
+    }
+    @media screen and (min-width:800px) {
+        .card{
+        width: 350px;
+    }
+    .modal-card{
+      width: 70%;
+    }
+    }
+    .card .card-image img{
+        max-height: 12rem !important;
+    }
+    .modal-card{
+      background-image: linear-gradient(rgba(255, 255, 255, 0.692),
+      rgba(255, 255, 255, 0.484)),url(img/hammer.jpg);
+      overflow-y: auto;
+    }

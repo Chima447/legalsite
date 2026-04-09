@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <%- include('partials/head') %> 
+    </head>
+<body>
+
+  <%- include('partials/navbar') %> 
+  <%- include('partials/banner') %> 
+ 
+
+  <main>
+
+    <section class="section is-relative">
+        <div class="myContainer z-30 is-relative">
+          <header class="is-relative">
+            <h2 class="title is-fam-sofia is-2 theme-brown title-line has-text-centered">
+              Get In Touch
+            </h2>
+          </header>
+          <div id="err" class="notification is-danger is-light mt-3">
+           <button onclick="deleteMsg('err')" class="delete"></button>
+           <span id="errMsg"></span>
+          </div>
+          <div class="columns mt-3 has-bg-blur is-centered">
+            <div class="column">
+                 <form id="cForm">
+                  <%fields.forEach((f)=>{%>
+                    <div class="field">
+                      <label class="label is-cambria"><%= f.label%> &nbsp;<i class="<%= f.icon%>"></i></label>
+                      <div class="control has-icons-left">
+                        <input type="<%= f.type%>" id="<%= f.id%>"  class="input is-success" placeholder="<%= f.placeholder%>">
+                        <span class="icon is-small is-left">
+                          <i class="<%= f.icon%>"></i>
+                        </span>
+                      </div>
+                    </div>
+                 <% })%>         
+                   <div class="field">
+                     <label class="label is-cambria">Message &nbsp;<i class="fas fa-envelope"></i></label>
+                     <div class="control">
+                       <textarea id="msg" class="textarea" placeholder="Enter your message" name="message"></textarea>
+                     </div>
+                   </div>
+                    <p>
+                    <span class="theme-brown has-text-weight-bold">N:B</span>
+                    <span class="has-text-white">
+                      Kindly note that untill an attorney-client relationship has been established
+                      confidential information should not be submitted to the firm
+                    </span>
+                    </p>
+                  
+                       <button id="form-btn" class="button is-theme-bg is-medium is-uppercase m-1" type="submit">Send message</button>
+                 </form>
+            </div>
+            <div class="column is-flex is-flex-direction-column is-justify-content-space-around">
+                    <% details.forEach((d)=>{ %>
+                      <div class="is-flex is-flex-direction-row p-4 is-align-items-center has-border mb-3">
+                        <div class="is-box has-border theme-brown"><i class="<%= d.icon%>"></i></div>
+                        <div class="ml-4">
+                         <span class="has-text-weight-bold is-size-4 is-fam-sofia theme-brown"><%= d.subject%></span><br>
+                         <span class="has-text-white has-text-weight-medium"><%= d.value%></span>
+                        </div>
+                      </div>
+                      <%   })  %>
+            </div>
+          </div>
+        </div>
+        <div style="background-image: url(img/pattern.png) ;" class="overlay z-20"></div>
+        <img src="img/consult.webp" class="overlay z-10" loading="eager" alt="lawyer and client">
+    </section>
+    
+      <section class="section p-0">
+       <div class="mapouter">
+         <div class="gmap_canvas"> 
+           <iframe id="gmap_canvas"
+             src="https://maps.google.com/maps?q=fct,%20abuja&t=&z=13&ie=UTF8&iwloc=&output=embed" frameborder="0"
+             scrolling="no" marginheight="0" marginwidth="0"></iframe>
+         </div>
+       </div>
+      </section>
+
+  </main>
+
+  <%- include('partials/footer') %>   
+
+  <%- include('partials/scripts') %>  
+   
+</body>
+</html>

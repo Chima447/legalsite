@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('partials/head') %>
+    <link rel="stylesheet" href="css/bulma-accordion.min.css">
+    <style>
+      .accordions{
+        counter-reset: digit;
+      }
+      .accordions .accordion .accordion-header button.toggle {
+        --size: 38px;
+        height: var(--size);
+        width: var(--size);
+        max-height: var(--size);
+        max-width: var(--size);
+        min-height: var(--size);
+        min-width: var(--size);
+        border: 3px outset var(--theme-brown);
+        transition: all 1s ease;
+      }
+
+      .accordions .accordion .accordion-header button.toggle::before {
+        font-size: 33px;
+        font-weight: 500;
+        top: -30%;
+        color: var(--theme-brown);
+      }
+
+      .accordions .accordion .accordion-header {
+        padding: 20px 1vw 20px 1vw !important;
+        box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.4), 0 0px 0 2px rgba(10, 10, 10, 0.03);
+      }
+
+      .accordions .accordion .accordion-header+.accordion-body {
+        color: rgba(231, 227, 227, 0.87);
+        transition: max-height .75s ease;
+        transition-delay: 0s;
+        border-color: transparent;
+      }
+
+      .accordion-header p {
+        color: rgba(231, 227, 227, 0.87);
+        font-weight: 500;
+        font-size: 20px;
+        width: 100%;
+      }
+
+      .num-box::before {
+        border-radius: 3px;
+        color: var(--theme-brown);
+        border: 3px outset var(--theme-brown);
+        counter-increment: digit;
+        content: counter(digit);
+        padding: 2px 6px;
+        margin-right: 10px;
+        font-weight: 700;
+        font-size: 20px;
+      }
+    </style>
+</head>
+
+<body>
+  <%- include('partials/navbar') %>
+  <%- include('partials/banner') %>
+  
+    <main class="section is-relative py-6">
+        <div class="myContainer is-relative z-30 has-bg-blur">
+          <div class="columns is-vcentered">
+            <div class="column">
+              <figure class="image">
+                <img style="border-radius: 25px;" src="img/faq.jpg" alt="question mark image">
+              </figure>
+            </div>
+            <div class="column">
+              <header class="is-relative mb-5">
+                <h2 class="title is-size-4-mobile has-text-centered title-line is-cambria is-uppercase">have you any question?</h2>
+              </header>
+              <p class="has-text-white has-text-justified">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Tenetur natus, perspiciatis unde odio distinctio, numquam
+                velit alias aliquid accusantium ex, incidunt possimus saepe
+                deserunt quidem. Nobis similique nisi fugiat eligendi?
+              </P>
+            </div>
+          </div>
+          <section id="acc" class="accordions has-text-black is-relative z-30">
+            <% accordions.forEach((ac)=>{ %>
+              <article class="accordion transparent">
+                <div class="accordion-header toggle transparent">
+                  <div class="num-box"></div>
+                  <p class="is-size-6-mobile">
+                    <%= ac.question %>&nbsp;?
+                  </p>
+                  <button class="toggle" aria-label="toggle"></button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-content has-text-justified">
+                    <%= ac.body%>
+                  </div>
+                </div>
+              </article> <br>
+              <% }) %>
+          </section>
+        </div>
+        <div style="background-image:url(img/pattern.png) ;" class="overlay z-20"></div>
+        <div style=" background-image:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)), url(img/principal.jpg);"
+          class="overlay is-10 no-repeat bg-fixed cen-cov"></div>
+    </main>
+
+    <%- include('partials/footer') %>
+      <%- include('partials/scripts') %>
+
+        <script src="js/bulma-accordion.min.js"></script>
+        <script>
+          $(function () {
+            var accordions = bulmaAccordion.attach();
+
+
+            var ac = document.getElementById('acc'),
+              ac_child = ac.getElementsByClassName('accordion');
+            ac_child[0].classList.add('is-active');
+
+          })
+
+        </script>
+</body>
+
+</html>
